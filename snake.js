@@ -93,17 +93,13 @@ function draw() {
   // Create empty board
   const board = Array(HEIGHT).fill(null).map(() => Array(WIDTH).fill(' '));
 
-  // Place snake
+  // Place snake (green solid squares)
   snake.forEach((segment, index) => {
-    if (index === 0) {
-      board[segment.y][segment.x] = '●'; // Head
-    } else {
-      board[segment.y][segment.x] = '○'; // Body
-    }
+    board[segment.y][segment.x] = '\x1b[32m■\x1b[0m'; // Green solid square
   });
 
-  // Place food
-  board[food.y][food.x] = '★';
+  // Place food (red)
+  board[food.y][food.x] = '\x1b[31m●\x1b[0m'; // Red circle
 
   // Draw borders and board
   console.log('┌' + '─'.repeat(WIDTH) + '┐');
